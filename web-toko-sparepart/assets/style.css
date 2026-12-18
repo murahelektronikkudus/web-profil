@@ -1,19 +1,23 @@
 /* =========================================================
-   PENGATURAN WARNA TEMA TOKO
+   PENGATURAN WARNA TEMA TOKO (SESUAI LOGO)
    Tips: Cukup ubah kode warna di bawah ini untuk mengganti
    tampilan warna seluruh website.
    ========================================================= */
 :root {
-  --warna-utama: #0284c7;        /* Warna tombol & aksen utama */
-  --warna-utama-hover: #0369a1;  /* Warna tombol saat diarahkan kursor */
-  --warna-utama-lembut: #e0f2fe; /* Warna latar label/badge */
+  --warna-utama: #1976d2;        /* Biru elektrik logo (tombol & aksen utama) */
+  --warna-utama-hover: #125ea8;  /* Biru lebih gelap saat diarahkan kursor */
+  --warna-utama-lembut: #e8f3fe; /* Biru sangat lembut untuk aksen latar */
+
+  --warna-aksen: #facc15;        /* Kuning cerah logo (garis aksen & sorotan) */
+  --warna-aksen-lembut: #fef08a; /* Kuning lembut untuk label/badge */
+  --warna-aksen-batas: #eab308;  /* Garis tipis kuning pada badge */
 
   --latar-halaman: #ffffff;      /* Warna latar utama halaman */
-  --latar-bagian: #f8fafc;       /* Warna latar selang-seling antar bagian */
+  --latar-bagian: #f6f9fc;       /* Warna latar selang-seling antar bagian */
   --latar-kartu: #ffffff;        /* Warna latar kotak/kartu */
 
-  --teks-utama: #0f172a;         /* Warna judul & teks utama */
-  --teks-sekunder: #475569;      /* Warna deskripsi & teks pendukung */
+  --teks-utama: #111827;         /* Hitam pekat seperti tulisan di logo */
+  --teks-sekunder: #4b5563;      /* Abu-abu gelap untuk deskripsi */
   --garis-batas: #e2e8f0;        /* Warna garis tipis & border kartu */
 
   --sudut-kartu: 12px;           /* Kelengkungan sudut kotak */
@@ -48,13 +52,14 @@ body {
 
 
 /* =========================================================
-   BAGIAN 1: HEADER & NAVIGASI
+   BAGIAN 1: HEADER, LOGO & NAVIGASI
    ========================================================= */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
   background-color: var(--latar-halaman);
+  border-top: 4px solid var(--warna-aksen);
   border-bottom: 1px solid var(--garis-batas);
 }
 
@@ -62,15 +67,26 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem 0;
+  padding: 0.75rem 0;
   gap: 1rem;
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--teks-utama);
   text-decoration: none;
+}
+
+.brand-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
 }
 
 .nav-links {
@@ -86,6 +102,7 @@ body {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
+  transition: color 0.15s ease;
 }
 
 .nav-links a:hover {
@@ -98,14 +115,14 @@ body {
    ========================================================= */
 .hero {
   padding: 4.5rem 0 3.5rem;
-  background-color: var(--latar-bagian);
+  background: linear-gradient(135deg, #f0f7ff 0%, #fefce8 100%);
   border-bottom: 1px solid var(--garis-batas);
 }
 
 .eyebrow {
   margin: 0 0 0.5rem;
   color: var(--warna-utama);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
 }
 
@@ -139,7 +156,7 @@ body {
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-primary {
@@ -159,6 +176,7 @@ body {
 
 .btn-secondary:hover {
   border-color: var(--warna-utama);
+  background-color: var(--warna-utama-lembut);
   color: var(--warna-utama);
 }
 
@@ -215,6 +233,11 @@ body {
   border: 1px solid var(--garis-batas);
   border-radius: var(--sudut-kartu);
   padding: 1.4rem;
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: #cbd5e1;
 }
 
 .card h3 {
@@ -269,12 +292,13 @@ body {
 .badge {
   display: inline-block;
   margin-bottom: 0.65rem;
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem 0.7rem;
   border-radius: 999px;
-  background-color: var(--warna-utama-lembut);
-  color: var(--warna-utama);
+  background-color: var(--warna-aksen-lembut);
+  border: 1px solid var(--warna-aksen-batas);
+  color: var(--teks-utama);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .price {
@@ -321,6 +345,7 @@ body {
   text-align: center;
   color: var(--teks-sekunder);
   font-size: 0.9rem;
+  border-top: 1px solid var(--garis-batas);
 }
 
 
@@ -343,6 +368,10 @@ body {
   .nav-bar {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .brand-logo {
+    height: 38px;
   }
 
   .hero {
