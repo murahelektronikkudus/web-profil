@@ -1,0 +1,8 @@
+{
+  "name": "murah-elektronik-kudus",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}

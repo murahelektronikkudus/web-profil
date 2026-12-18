@@ -1,0 +1,355 @@
+/* =========================================================
+   PENGATURAN WARNA TEMA TOKO
+   Tips: Cukup ubah kode warna di bawah ini untuk mengganti
+   tampilan warna seluruh website.
+   ========================================================= */
+:root {
+  --warna-utama: #0284c7;        /* Warna tombol & aksen utama */
+  --warna-utama-hover: #0369a1;  /* Warna tombol saat diarahkan kursor */
+  --warna-utama-lembut: #e0f2fe; /* Warna latar label/badge */
+
+  --latar-halaman: #ffffff;      /* Warna latar utama halaman */
+  --latar-bagian: #f8fafc;       /* Warna latar selang-seling antar bagian */
+  --latar-kartu: #ffffff;        /* Warna latar kotak/kartu */
+
+  --teks-utama: #0f172a;         /* Warna judul & teks utama */
+  --teks-sekunder: #475569;      /* Warna deskripsi & teks pendukung */
+  --garis-batas: #e2e8f0;        /* Warna garis tipis & border kartu */
+
+  --sudut-kartu: 12px;           /* Kelengkungan sudut kotak */
+}
+
+
+/* =========================================================
+   PENGATURAN DASAR HALAMAN (Tidak perlu diubah)
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.65;
+  color: var(--teks-utama);
+  background-color: var(--latar-halaman);
+}
+
+.container {
+  width: min(92%, 960px);
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   BAGIAN 1: HEADER & NAVIGASI
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--latar-halaman);
+  border-bottom: 1px solid var(--garis-batas);
+}
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--teks-utama);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: var(--teks-sekunder);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: var(--warna-utama);
+}
+
+
+/* =========================================================
+   BAGIAN 2: HERO / BANNER UTAMA
+   ========================================================= */
+.hero {
+  padding: 4.5rem 0 3.5rem;
+  background-color: var(--latar-bagian);
+  border-bottom: 1px solid var(--garis-batas);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--warna-utama);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 5vw, 2.85rem);
+  line-height: 1.2;
+}
+
+.hero-desc {
+  max-width: 60ch;
+  margin: 0 0 1.75rem;
+  color: var(--teks-sekunder);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+
+/* =========================================================
+   TOMBOL & TAUTAN
+   ========================================================= */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--warna-utama);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--warna-utama-hover);
+}
+
+.btn-secondary {
+  background-color: var(--latar-kartu);
+  color: var(--teks-utama);
+  border: 1px solid var(--garis-batas);
+}
+
+.btn-secondary:hover {
+  border-color: var(--warna-utama);
+  color: var(--warna-utama);
+}
+
+.text-link {
+  color: var(--warna-utama);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================================
+   BAGIAN KONTEN & GRID KARTU
+   ========================================================= */
+.section {
+  padding: 3.5rem 0;
+}
+
+.section-alt {
+  background-color: var(--latar-bagian);
+  border-top: 1px solid var(--garis-batas);
+  border-bottom: 1px solid var(--garis-batas);
+}
+
+.section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.6rem;
+}
+
+.section-intro {
+  margin: 0 0 2rem;
+  max-width: 65ch;
+  color: var(--teks-sekunder);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--latar-kartu);
+  border: 1px solid var(--garis-batas);
+  border-radius: var(--sudut-kartu);
+  padding: 1.4rem;
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.12rem;
+}
+
+.card p {
+  margin: 0 0 0.75rem;
+  color: var(--teks-sekunder);
+  font-size: 0.95rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   KARTU PRODUK UNGGULAN & SLOT FOTO
+   ========================================================= */
+.product-card {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-img-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background-color: var(--latar-bagian);
+  border-bottom: 1px solid var(--garis-batas);
+  overflow: hidden;
+}
+
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--warna-utama-lembut);
+  color: var(--warna-utama);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--teks-utama) !important;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+
+/* =========================================================
+   KONTAK, PETA GOOGLE MAPS & FOOTER
+   ========================================================= */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.map-card {
+  margin-top: 1.25rem;
+}
+
+.map-wrap {
+  margin-top: 0.85rem;
+  width: 100%;
+  height: 320px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--garis-batas);
+  background-color: var(--latar-bagian);
+}
+
+.map-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.site-footer {
+  padding: 1.75rem 0;
+  text-align: center;
+  color: var(--teks-sekunder);
+  font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   HALAMAN 404 (HALAMAN TIDAK DITEMUKAN)
+   ========================================================= */
+.error-page {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+
+/* =========================================================
+   TAMPILAN LAYAR HP (RESPONSIF)
+   ========================================================= */
+@media (max-width: 640px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .map-wrap {
+    height: 260px;
+  }
+}

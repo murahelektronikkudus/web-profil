@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Placeholder Foto Produk">
+  <rect width="800" height="600" fill="#e2e8f0" />
+  <rect x="290" y="190" width="220" height="160" rx="16" fill="#cbd5e1" />
+  <circle cx="350" cy="245" r="20" fill="#94a3b8" />
+  <path d="M310 330 L385 265 L435 305 L465 280 L495 330 Z" fill="#94a3b8" />
+  <text x="400" y="405" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#475569">
+    [FOTO PRODUK]
+  </text>
+</svg>
