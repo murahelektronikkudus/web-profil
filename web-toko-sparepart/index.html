@@ -44,10 +44,18 @@
   <main>
 
     <!-- =========================================================
-         BAGIAN 2: HERO / TAMPILAN UTAMA (PALING ATAS)
+         BAGIAN 2: HERO / TAMPILAN UTAMA (DENGAN FOTO TOKO FADE OUT)
+         Tips: Simpan foto toko kamu dengan nama toko.jpg di dalam
+         folder assets/images/ agar otomatis tampil di sebelah kanan.
          ========================================================= -->
     <section class="hero" id="beranda">
-      <div class="container">
+
+      <!-- Foto latar kanan toko yang memudar halus ke arah tengah -->
+      <div class="hero-photo-wrap" aria-hidden="true">
+        <img class="hero-photo" src="assets/images/toko.jpg" alt="" />
+      </div>
+
+      <div class="container hero-content">
 
         <p class="eyebrow">Komponen Elektronik &amp; Audio Visual &bull; Wergu Wetan, Kudus</p>
 
@@ -163,88 +171,87 @@
 
 
     <!-- =========================================================
-         BAGIAN 5: PRODUK / SPAREPART UNGGULAN (DENGAN SLOT FOTO)
+         BAGIAN 5: PREVIEW PRODUK (CONTOH SEBAGIAN BARANG TOKO)
          Tips:
          1. Simpan foto produk di folder assets/images/ (mis. produk-1.jpg)
          2. Ganti bagian src="assets/images/produk-placeholder.svg" dengan nama foto aslinya
-         3. Untuk menambah produk, salin satu blok <article class="card product-card">...</article>
          ========================================================= -->
     <section class="section" id="produk">
       <div class="container">
 
-        <h2>Sparepart Unggulan</h2>
-        <p class="section-intro">Beberapa produk komponen elektronik dan perlengkapan sound system yang paling sering dicari di toko kami.</p>
+        <h2>Preview Produk</h2>
+        <p class="section-intro">Sebagian kecil contoh barang yang tersedia di toko kami—masih banyak pilihan komponen elektronik dan perlengkapan audio lainnya di etalase.</p>
 
-        <div class="grid-2">
+        <div class="grid-4">
 
-          <!-- PRODUK 1 -->
+          <!-- PREVIEW 1 -->
           <article class="card product-card">
             <div class="product-img-wrap">
               <!-- GANTI: Ubah src ke foto produk 1 di folder assets/images/ -->
               <img src="assets/images/produk-placeholder.svg" alt="Spul Speaker" loading="lazy" />
             </div>
             <div class="product-body">
-              <span class="badge">Suku Cadang Speaker</span>
+              <span class="badge">Speaker</span>
               <h3>Spul Speaker</h3>
-              <p>Tersedia berbagai ukuran dan spesifikasi untuk kebutuhan servis maupun perakitan ulang speaker audio.</p>
-              <p class="price">Hubungi untuk Harga &amp; Stok</p>
-              <a class="text-link" href="https://wa.me/6285199321101?text=Halo%20Murah%20Elektronik%20Kudus%2C%20saya%20ingin%20tanya%20stok%20Spul%20Speaker." target="_blank" rel="noopener noreferrer">
-                Tanya Stok via WhatsApp &rarr;
-              </a>
+              <p>Berbagai ukuran untuk servis dan perakitan speaker.</p>
             </div>
           </article>
 
-          <!-- PRODUK 2 -->
+          <!-- PREVIEW 2 -->
           <article class="card product-card">
             <div class="product-img-wrap">
               <!-- GANTI: Ubah src ke foto produk 2 di folder assets/images/ -->
               <img src="assets/images/produk-placeholder.svg" alt="Corong Tweeter" loading="lazy" />
             </div>
             <div class="product-body">
-              <span class="badge">Tweeter &amp; Audio</span>
+              <span class="badge">Tweeter</span>
               <h3>Corong Tweeter</h3>
-              <p>Cocok untuk melengkapi perakitan box speaker dan meningkatkan sebaran suara frekuensi tinggi pada sound system.</p>
-              <p class="price">Hubungi untuk Harga &amp; Stok</p>
-              <a class="text-link" href="https://wa.me/6285199321101?text=Halo%20Murah%20Elektronik%20Kudus%2C%20saya%20ingin%20tanya%20stok%20Corong%20Tweeter." target="_blank" rel="noopener noreferrer">
-                Tanya Stok via WhatsApp &rarr;
-              </a>
+              <p>Pelengkap box speaker dan sistem sound system.</p>
             </div>
           </article>
 
-          <!-- PRODUK 3 -->
+          <!-- PREVIEW 3 -->
           <article class="card product-card">
             <div class="product-img-wrap">
               <!-- GANTI: Ubah src ke foto produk 3 di folder assets/images/ -->
               <img src="assets/images/produk-placeholder.svg" alt="Kit Efek Audio" loading="lazy" />
             </div>
             <div class="product-body">
-              <span class="badge">Kit &amp; Modul Audio</span>
+              <span class="badge">Kit Audio</span>
               <h3>Kit Efek Audio</h3>
-              <p>Modul rangkaian efek audio siap rakit untuk kebutuhan pengolah suara, karaoke, dan perlengkapan sound system.</p>
-              <p class="price">Hubungi untuk Harga &amp; Stok</p>
-              <a class="text-link" href="https://wa.me/6285199321101?text=Halo%20Murah%20Elektronik%20Kudus%2C%20saya%20ingin%20tanya%20stok%20Kit%20Efek%20Audio." target="_blank" rel="noopener noreferrer">
-                Tanya Stok via WhatsApp &rarr;
-              </a>
+              <p>Modul efek siap rakit untuk audio dan karaoke.</p>
             </div>
           </article>
 
-          <!-- PRODUK 4 -->
+          <!-- PREVIEW 4 -->
           <article class="card product-card">
             <div class="product-img-wrap">
               <!-- GANTI: Ubah src ke foto produk 4 di folder assets/images/ -->
               <img src="assets/images/produk-placeholder.svg" alt="Lampu LED Modul" loading="lazy" />
             </div>
             <div class="product-body">
-              <span class="badge">Pencahayaan &amp; LED</span>
+              <span class="badge">LED Modul</span>
               <h3>Lampu LED Modul</h3>
-              <p>Pilihan lampu LED modul hemat daya untuk instalasi papan nama, etalase, dekorasi, dan kebutuhan kelistrikan lainnya.</p>
-              <p class="price">Hubungi untuk Harga &amp; Stok</p>
-              <a class="text-link" href="https://wa.me/6285199321101?text=Halo%20Murah%20Elektronik%20Kudus%2C%20saya%20ingin%20tanya%20stok%20Lampu%20LED%20Modul." target="_blank" rel="noopener noreferrer">
-                Tanya Stok via WhatsApp &rarr;
-              </a>
+              <p>Hemat daya untuk etalase, papan nama, dan dekorasi.</p>
             </div>
           </article>
 
+        </div>
+
+        <!-- KOTAK AJAKAN TANYA PRODUK VIA WHATSAPP -->
+        <div class="product-cta-box">
+          <div class="product-cta-text">
+            <h3>Cari tipe sparepart lain atau mau cek stok &amp; harga terbaru?</h3>
+            <p>Daftar di atas baru sebagian kecil dari stok toko kami. Hubungi WhatsApp kami untuk menanyakan ketersediaan barang, ukuran, atau harga produk yang kamu butuhkan.</p>
+          </div>
+          <div class="product-cta-actions">
+            <a class="btn btn-primary" href="https://wa.me/6285199321101?text=Halo%20Murah%20Elektronik%20Kudus%2C%20saya%20ingin%20bertanya%20tentang%20produk%20dan%20ketersediaan%20stok." target="_blank" rel="noopener noreferrer">
+              Tanya Produk via WhatsApp
+            </a>
+            <a class="btn btn-secondary" href="https://shopee.co.id/tokowergu" target="_blank" rel="noopener noreferrer">
+              Lihat di Shopee
+            </a>
+          </div>
         </div>
 
       </div>
@@ -287,7 +294,7 @@
           <div class="card">
             <h3>Hubungi Kami</h3>
 
-            <p><strong>WhatsApp / Telepon:</strong><br />085199321101</p>
+            <p><strong>WhatsApp / Telepon:</strong><br />085199321102</p>
             <p><strong>Email:</strong><br />murahelektronikkudus@gmail.com</p>
 
             <div class="contact-links">

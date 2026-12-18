@@ -1,26 +1,30 @@
 /* =========================================================
-   PENGATURAN WARNA TEMA TOKO (SESUAI LOGO)
+   PENGATURAN WARNA TEMA TOKO (SESUAI LOGO BIRU & KUNING)
    Tips: Cukup ubah kode warna di bawah ini untuk mengganti
    tampilan warna seluruh website.
    ========================================================= */
 :root {
   --warna-utama: #1976d2;        /* Biru elektrik logo (tombol & aksen utama) */
   --warna-utama-hover: #125ea8;  /* Biru lebih gelap saat diarahkan kursor */
-  --warna-utama-lembut: #e8f3fe; /* Biru sangat lembut untuk aksen latar */
+  --warna-utama-gelap: #0f294a;  /* Biru dongker untuk banner CTA & footer */
+  --warna-utama-lembut: #e0f2fe; /* Biru lembut untuk aksen latar & badge */
 
-  --warna-aksen: #facc15;        /* Kuning cerah logo (garis aksen & sorotan) */
+  --warna-aksen: #facc15;        /* Kuning cerah logo (garis aksen & tombol sorotan) */
+  --warna-aksen-hover: #eab308;  /* Kuning lebih pekat saat diarahkan kursor */
   --warna-aksen-lembut: #fef08a; /* Kuning lembut untuk label/badge */
   --warna-aksen-batas: #eab308;  /* Garis tipis kuning pada badge */
 
   --latar-halaman: #ffffff;      /* Warna latar utama halaman */
-  --latar-bagian: #f6f9fc;       /* Warna latar selang-seling antar bagian */
+  --latar-bagian: #f0f7ff;       /* Warna latar biru muda lembut antar bagian */
   --latar-kartu: #ffffff;        /* Warna latar kotak/kartu */
 
   --teks-utama: #111827;         /* Hitam pekat seperti tulisan di logo */
-  --teks-sekunder: #4b5563;      /* Abu-abu gelap untuk deskripsi */
-  --garis-batas: #e2e8f0;        /* Warna garis tipis & border kartu */
+  --teks-sekunder: #475569;      /* Abu-abu gelap untuk deskripsi */
+  --garis-batas: #dbeafe;        /* Garis tipis bernuansa biru lembut */
 
   --sudut-kartu: 12px;           /* Kelengkungan sudut kotak */
+  --bayangan-kartu: 0 4px 14px rgba(15, 41, 74, 0.06);
+  --bayangan-hover: 0 10px 24px rgba(25, 118, 210, 0.12);
 }
 
 
@@ -58,9 +62,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: var(--latar-halaman);
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
   border-top: 4px solid var(--warna-aksen);
   border-bottom: 1px solid var(--garis-batas);
+  box-shadow: 0 2px 10px rgba(15, 41, 74, 0.04);
 }
 
 .nav-bar {
@@ -77,7 +83,7 @@ body {
   gap: 0.7rem;
   font-size: 1.15rem;
   font-weight: 700;
-  color: var(--teks-utama);
+  color: var(--warna-utama-gelap);
   text-decoration: none;
 }
 
@@ -101,41 +107,79 @@ body {
   color: var(--teks-sekunder);
   text-decoration: none;
   font-size: 0.95rem;
-  font-weight: 500;
-  transition: color 0.15s ease;
+  font-weight: 600;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
 
 .nav-links a:hover {
   color: var(--warna-utama);
+  background-color: var(--warna-utama-lembut);
 }
 
 
 /* =========================================================
-   BAGIAN 2: HERO / BANNER UTAMA
+   BAGIAN 2: HERO / BANNER UTAMA + FOTO TOKO FADE OUT
    ========================================================= */
 .hero {
-  padding: 4.5rem 0 3.5rem;
-  background: linear-gradient(135deg, #f0f7ff 0%, #fefce8 100%);
-  border-bottom: 1px solid var(--garis-batas);
+  position: relative;
+  overflow: hidden;
+  padding: 4.75rem 0 4rem;
+  background: linear-gradient(125deg, #dbeafe 0%, #eff6ff 48%, #fef9c3 100%);
+  border-bottom: 2px solid var(--garis-batas);
+}
+
+/* Wadah foto toko di sisi kanan yang memudar halus ke arah tengah */
+.hero-photo-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 55%;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 30%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 0.92) 30%, rgba(0, 0, 0, 0.45) 68%, transparent 100%);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
-  margin: 0 0 0.5rem;
-  color: var(--warna-utama);
+  display: inline-block;
+  margin: 0 0 0.85rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background-color: rgba(25, 118, 210, 0.12);
+  border: 1px solid rgba(25, 118, 210, 0.22);
+  color: var(--warna-utama-hover);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 .hero h1 {
   margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 5vw, 2.85rem);
-  line-height: 1.2;
+  max-width: 18ch;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.18;
+  color: var(--warna-utama-gelap);
 }
 
 .hero-desc {
-  max-width: 60ch;
-  margin: 0 0 1.75rem;
-  color: var(--teks-sekunder);
+  max-width: 52ch;
+  margin: 0 0 1.85rem;
+  color: #334155;
   font-size: 1.05rem;
 }
 
@@ -151,17 +195,22 @@ body {
    ========================================================= */
 .btn {
   display: inline-block;
-  padding: 0.7rem 1.25rem;
+  padding: 0.72rem 1.3rem;
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn-primary {
   background-color: var(--warna-utama);
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.25);
 }
 
 .btn-primary:hover {
@@ -170,14 +219,14 @@ body {
 
 .btn-secondary {
   background-color: var(--latar-kartu);
-  color: var(--teks-utama);
-  border: 1px solid var(--garis-batas);
+  color: var(--warna-utama-gelap);
+  border: 1px solid #bfdbfe;
 }
 
 .btn-secondary:hover {
   border-color: var(--warna-utama);
   background-color: var(--warna-utama-lembut);
-  color: var(--warna-utama);
+  color: var(--warna-utama-hover);
 }
 
 .text-link {
@@ -188,6 +237,7 @@ body {
 }
 
 .text-link:hover {
+  color: var(--warna-utama-hover);
   text-decoration: underline;
 }
 
@@ -196,24 +246,45 @@ body {
    BAGIAN KONTEN & GRID KARTU
    ========================================================= */
 .section {
-  padding: 3.5rem 0;
+  padding: 3.75rem 0;
 }
 
 .section-alt {
-  background-color: var(--latar-bagian);
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
   border-top: 1px solid var(--garis-batas);
   border-bottom: 1px solid var(--garis-batas);
 }
 
 .section h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.6rem;
+  margin: 0 0 0.75rem;
+  font-size: 1.65rem;
+  color: var(--warna-utama-gelap);
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+
+/* Garis aksen biru-kuning kecil di bawah judul setiap bagian */
+.section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--warna-utama) 65%, var(--warna-aksen) 65%);
 }
 
 .section-intro {
   margin: 0 0 2rem;
   max-width: 65ch;
   color: var(--teks-sekunder);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+  gap: 1.15rem;
 }
 
 .grid-3 {
@@ -233,31 +304,53 @@ body {
   border: 1px solid var(--garis-batas);
   border-radius: var(--sudut-kartu);
   padding: 1.4rem;
-  transition: border-color 0.15s ease;
+  box-shadow: var(--bayangan-kartu);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .card:hover {
-  border-color: #cbd5e1;
+  border-color: #93c5fd;
+  box-shadow: var(--bayangan-hover);
+  transform: translateY(-2px);
 }
 
 .card h3 {
   margin: 0 0 0.5rem;
-  font-size: 1.12rem;
+  font-size: 1.1rem;
+  color: var(--warna-utama-gelap);
 }
 
 .card p {
   margin: 0 0 0.75rem;
   color: var(--teks-sekunder);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
 .card p:last-child {
   margin-bottom: 0;
 }
 
+/* Aksen garis atas halus pada kartu keunggulan di bagian Tentang Kami */
+#tentang .card {
+  border-top: 3px solid var(--warna-utama);
+}
+
+#tentang .card:nth-child(2) {
+  border-top-color: var(--warna-aksen-batas);
+}
+
+/* Aksen garis kiri biru pada kartu kategori sparepart */
+#kategori .card {
+  border-left: 4px solid var(--warna-utama);
+}
+
+#kategori .card:nth-child(even) {
+  border-left-color: var(--warna-aksen-batas);
+}
+
 
 /* =========================================================
-   KARTU PRODUK UNGGULAN & SLOT FOTO
+   PREVIEW PRODUK & KOTAK AJAKAN WHATSAPP
    ========================================================= */
 .product-card {
   padding: 0;
@@ -282,7 +375,7 @@ body {
 }
 
 .product-body {
-  padding: 1.35rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -291,21 +384,73 @@ body {
 
 .badge {
   display: inline-block;
-  margin-bottom: 0.65rem;
-  padding: 0.25rem 0.7rem;
+  margin-bottom: 0.55rem;
+  padding: 0.2rem 0.65rem;
   border-radius: 999px;
   background-color: var(--warna-aksen-lembut);
   border: 1px solid var(--warna-aksen-batas);
   color: var(--teks-utama);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
 }
 
-.price {
-  font-weight: 700;
-  color: var(--teks-utama) !important;
-  margin-top: auto;
-  padding-top: 0.5rem;
+/* Kotak ajakan WhatsApp bernuansa biru gelap & tombol kuning cerah */
+.product-cta-box {
+  margin-top: 2rem;
+  padding: 1.65rem 1.85rem;
+  border-radius: var(--sudut-kartu);
+  background: linear-gradient(135deg, var(--warna-utama-gelap) 0%, var(--warna-utama) 100%);
+  border-bottom: 4px solid var(--warna-aksen);
+  box-shadow: 0 10px 26px rgba(15, 41, 74, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.product-cta-text {
+  max-width: 56ch;
+}
+
+.product-cta-text h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.18rem;
+  color: #ffffff;
+}
+
+.product-cta-text p {
+  margin: 0;
+  color: #dbeafe;
+  font-size: 0.95rem;
+}
+
+.product-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.product-cta-box .btn-primary {
+  background-color: var(--warna-aksen);
+  color: var(--teks-utama);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.product-cta-box .btn-primary:hover {
+  background-color: var(--warna-aksen-hover);
+}
+
+.product-cta-box .btn-secondary {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.product-cta-box .btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  border-color: #ffffff;
+  color: #ffffff;
 }
 
 
@@ -321,6 +466,10 @@ body {
 
 .map-card {
   margin-top: 1.25rem;
+}
+
+.map-card:hover {
+  transform: none;
 }
 
 .map-wrap {
@@ -341,11 +490,16 @@ body {
 }
 
 .site-footer {
-  padding: 1.75rem 0;
+  padding: 1.85rem 0;
   text-align: center;
-  color: var(--teks-sekunder);
+  background-color: var(--warna-utama-gelap);
+  color: #cbd5e1;
   font-size: 0.9rem;
-  border-top: 1px solid var(--garis-batas);
+  border-top: 3px solid var(--warna-aksen);
+}
+
+.site-footer p {
+  margin: 0;
 }
 
 
@@ -362,8 +516,18 @@ body {
 
 
 /* =========================================================
-   TAMPILAN LAYAR HP (RESPONSIF)
+   TAMPILAN LAYAR TABLET & HP (RESPONSIF)
    ========================================================= */
+@media (max-width: 768px) {
+  /* Di layar HP, foto toko dibuat lebih lembut agar teks tetap jelas dibaca */
+  .hero-photo-wrap {
+    width: 100%;
+    opacity: 0.2;
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 25%, transparent 100%);
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 25%, transparent 100%);
+  }
+}
+
 @media (max-width: 640px) {
   .nav-bar {
     flex-direction: column;
@@ -375,7 +539,11 @@ body {
   }
 
   .hero {
-    padding: 3rem 0 2.5rem;
+    padding: 3.25rem 0 2.75rem;
+  }
+
+  .product-cta-box {
+    padding: 1.35rem;
   }
 
   .map-wrap {
